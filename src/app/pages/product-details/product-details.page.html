@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+ <ion-toolbar color="dark-brown">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Product Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/cart" class="cart-button">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+        <!-- Cart Badge Notification (positioned as overlay) -->
+        <ng-container *ngIf="cart.cartItems$ | async as items">
+          <ion-badge *ngIf="items.length > 0" color="danger" class="cart-badge">
+            {{ items.length }}
+          </ion-badge>
+        </ng-container>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detail-bg">
+  <!-- Product Image Section -->
+  <div class="product-hero">
+    <img
+      *ngIf="product?.image; else loadingImage"
+      [src]="product?.image"
+      [alt]="product?.title"
+      loading="lazy"
+    />
+    <ng-template #loadingImage>
+      <ion-skeleton-text animated style="width: 100%; height: 100%; border-radius: 15px;"></ion-skeleton-text>
+    </ng-template>
+  </div>
+
+  <!-- Product Info Card -->
+  <ion-card class="product-info-card ion-padding">
+    <ion-card-header>
+      <ion-card-title>{{ product?.title }}</ion-card-title>
+      <ion-card-subtitle>{{ product?.category }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p class="desc">{{ product?.description }}</p>
+      <h2 class="price">₱{{ product?.price | number: '1.2-2' }}</h2>
+      
+      <!-- Add to Cart Button -->
+      <ion-button
+        expand="block"
+        color="primary"
+        (click)="addToCart()"
+        class="add-to-cart-btn"
+      >
+        <ion-icon name="cart-outline" slot="start"></ion-icon>
+        Add to Cart
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

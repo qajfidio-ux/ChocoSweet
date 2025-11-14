@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "165912918049",
+    "project_id": "chocolateapp-f77d6",
+    "storage_bucket": "chocolateapp-f77d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:165912918049:android:b33a549af78795b2fccb60",
+        "android_client_info": {
+          "package_name": "com.chocochoco.chokoreto"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmpxO5TW2YfwP8LLvFVwNrOrS84nQhuZs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

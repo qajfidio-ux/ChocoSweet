@@ -1,0 +1,19 @@
+ion-card {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+ion-card-title {
+  font-weight: 600;
+  color: var(--ion-color-dark);
+}
+
+ion-item {
+  --padding-start: 8px;
+  --inner-padding-end: 8px;
+  margin-bottom: 6px;
+}
+
+ion-button {
+  --border-radius: 10px;
+}

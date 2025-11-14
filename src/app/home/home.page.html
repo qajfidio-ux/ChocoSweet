@@ -1,0 +1,123 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- ☰ Menu Button -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <!-- 🏷️ Title -->
+    <ion-title>Chokoret</ion-title>
+
+    <!-- 🛒 Cart Button -->
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleCart()" class="cart-btn">
+        <ion-icon name="cart-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="cartItems.length > 0">{{ cartItems.length }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- 🔍 Search + Category Wrapper -->
+  <div class="top-controls">
+    <!-- Search Bar -->
+    <ion-searchbar
+      placeholder="Search for chocolates..."
+      [(ngModel)]="searchText"
+      (ionInput)="onSearchChange($event)"
+      debounce="300">
+    </ion-searchbar>
+
+    <!-- Category Segment -->
+    <ion-segment [(ngModel)]="selectedCategory" (ionChange)="selectCategory($event.detail.value)">
+      <ion-segment-button *ngFor="let cat of categories" [value]="cat.key">
+        {{ cat.label }}
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- 🧱 Product Grid -->
+  <ion-grid>
+    <ion-row>
+      <ion-col
+        size="12" size-sm="6" size-md="4" size-lg="3"
+        *ngFor="let choco of filtered; trackBy: trackById">
+        <ion-card (click)="viewProduct(choco.id)" class="product-card">
+          <img [src]="choco.image" [alt]="choco.title" />
+
+          <ion-card-header>
+            <ion-card-title>{{ choco.title }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <h2 class="price">₱{{ choco.price | number: '1.2-2' }}</h2>
+
+            <!-- 🧮 Quantity Control -->
+            <div class="quantity-control" (click)="$event.stopPropagation()">
+              <ion-button fill="clear" size="small" (click)="decreaseQuantity(choco)">
+                <ion-icon name="remove-circle-outline"></ion-icon>
+              </ion-button>
+
+              <span class="quantity">{{ quantities?.[choco.id] || 1 }}</span>
+
+              <ion-button fill="clear" size="small" (click)="increaseQuantity(choco)">
+                <ion-icon name="add-circle-outline"></ion-icon>
+              </ion-button>
+            </div>
+
+            <!-- 🛒 Add to Cart -->
+            <ion-button
+              expand="block"
+              color="primary"
+              (click)="add(choco, quantities?.[choco.id] || 1); $event.stopPropagation()">
+              <ion-icon slot="start" name="cart-outline"></ion-icon>
+              Add to Cart
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- 🧾 Mini Cart -->
+  <div class="mini-cart" *ngIf="isCartVisible">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>My Cart ({{ cartItems.length }})</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-list *ngIf="cartItems.length > 0; else emptyCart">
+          <ion-item *ngFor="let item of cartItems">
+            <ion-thumbnail slot="start">
+              <img [src]="item.image" />
+            </ion-thumbnail>
+            <ion-label>
+              <h2>{{ item.title }}</h2>
+              <p>₱{{ item.price | number: '1.2-2' }} × {{ item.quantity }}</p>
+            </ion-label>
+            <ion-buttons slot="end">
+              <ion-button fill="clear" color="danger" (click)="removeItem(item)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item>
+        </ion-list>
+
+        <ng-template #emptyCart>
+          <p class="empty-text">Your cart is empty.</p>
+        </ng-template>
+
+        <div class="cart-footer">
+          <h3>Total: <span>₱{{ total | number: '1.2-2' }}</span></h3>
+          <div class="cart-actions">
+            <ion-button color="medium" fill="outline" (click)="clearCart()">Clear</ion-button>
+            <ion-button color="success" (click)="goToCart()">Checkout</ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

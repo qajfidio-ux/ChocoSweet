@@ -1,0 +1,252 @@
+/* General Body Background */
+.detail-bg {
+  --background: linear-gradient(#a3622a, #744216);
+  padding-bottom: 40px; /* Ensure the footer is not cut off */
+}
+
+/* Product Image Styling */
+.product-hero {
+  width: 100%;
+  height: 320px; /* Adjusted height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); /* Adds a soft shadow */
+}
+
+.product-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3); /* Keeps the shadow consistent */
+}
+
+/* Product Card Styling */
+.product-info-card {
+  margin-top: -20px;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+  background-color: white; /* Ensure the card background contrasts */
+}
+
+.product-info-card ion-card-header {
+  text-align: center;
+}
+
+.product-info-card ion-card-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #5c2b0a;
+}
+
+.product-info-card ion-card-subtitle {
+  font-size: 16px;
+  color: #9c6d48;
+}
+
+/* Description and Price Styling */
+.desc {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  color: #654321;
+  padding: 0 10px;
+}
+
+.price {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 30px;
+  color: #b25d1a;
+  text-align: center;
+}
+
+/* Add to Cart Button Styles */
+ion-button {
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+ion-button:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Cart Icon and Badge Styling */
+ion-badge {
+  font-size: 14px;
+}
+
+/* Responsive Styling for Different Screen Sizes */
+@media (max-width: 767px) {
+  /* Adjust the image size for smaller screens */
+  .product-hero {
+    height: 250px;
+  }
+
+  /* Adjust text sizes for smaller devices */
+  .price {
+    font-size: 24px;
+  }
+
+  .desc {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+
+  /* Ensure the Add to Cart button is easily clickable */
+  ion-button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+/* General Body Background */
+.detail-bg {
+  --background: linear-gradient(#a3622a, #744216);
+  padding-bottom: 40px; /* Ensure footer isn't cut off */
+}
+
+/* Product Image Styling */
+.product-hero {
+  width: 100%;
+  height: 320px;
+  margin: 20px auto 0;
+  position: relative;
+  overflow: hidden; /* Prevents shadow/border-radius clipping */
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.product-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; /* Removes default img spacing */
+}
+
+/* Product Card Styling */
+.product-info-card {
+  margin-top: -30px; /* Adjusted for better overlap with image */
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  animation: fadeInUp 0.5s ease-out; /* Subtle entrance animation */
+}
+
+.product-info-card ion-card-header {
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.product-info-card ion-card-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #5c2b0a;
+}
+
+.product-info-card ion-card-subtitle {
+  font-size: 16px;
+  color: #9c6d48;
+}
+
+/* Description and Price Styling */
+.desc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #654321;
+  text-align: justify; /* Better text flow */
+}
+
+.price {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 25px;
+  color: #b25d1a;
+  text-align: center;
+}
+
+/* Add to Cart Button Styles */
+.add-to-cart-btn {
+  font-size: 16px;
+  font-weight: bold;
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Press effect */
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.98); /* Subtle press feedback */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Cart Button and Badge Styling */
+.cart-button {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 12px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Styling */
+@media (max-width: 767px) {
+  .product-hero {
+    height: 250px;
+    margin: 15px auto 0;
+  }
+
+  .price {
+    font-size: 28px;
+  }
+
+  .desc {
+    font-size: 13px;
+  }
+
+  .add-to-cart-btn {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  .product-info-card {
+    margin-top: -20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .product-hero {
+    height: 350px;
+  }
+
+  .price {
+    font-size: 36px;
+  }
+}

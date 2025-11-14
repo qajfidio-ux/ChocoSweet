@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar color="dark-brown">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Developers</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="resume-container">
+
+    <!-- ===== Resume 1 (Danielle Raven) ===== -->
+    <div class="resume">
+      <!-- Profile Section -->
+      <div class="profile-section">
+        <ion-avatar class="profile-avatar">
+          <img [src]="profile1.image" alt="{{ profile1.name }}" />
+        </ion-avatar>
+        <div class="profile-info">
+          <h1>{{ profile1.name }}</h1>
+          <h3>{{ profile1.title }}</h3>
+          <p><ion-icon name="mail-outline"></ion-icon> {{ profile1.email }}</p>
+          <p><ion-icon name="call-outline"></ion-icon> {{ profile1.phone }}</p>
+          <p><ion-icon name="location-outline"></ion-icon> {{ profile1.location }}</p>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Objective / Summary</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ profile1.summary }}</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Skills -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Skills</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ul>
+            <li *ngFor="let skill of profile1.skills">{{ skill }}</li>
+          </ul>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Education -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Education</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div *ngFor="let edu of profile1.education" class="edu-item">
+            <h4>{{ edu.school }}</h4>
+            <p>{{ edu.degree }}</p>
+            <span>{{ edu.year }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Experience -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Experience</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div *ngFor="let exp of profile1.experience" class="exp-item">
+            <h4>{{ exp.role }} - <span>{{ exp.company }}</span></h4>
+            <p class="duration">{{ exp.duration }}</p>
+            <p>{{ exp.details }}</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- ===== Resume 2 (Jane Smith) ===== -->
+    <div class="resume">
+      <div class="profile-section">
+        <ion-avatar class="profile-avatar">
+          <img [src]="profile2.image" alt="{{ profile2.name }}" />
+        </ion-avatar>
+        <div class="profile-info">
+          <h1>{{ profile2.name }}</h1>
+          <h3>{{ profile2.title }}</h3>
+          <p><ion-icon name="mail-outline"></ion-icon> {{ profile2.email }}</p>
+          <p><ion-icon name="call-outline"></ion-icon> {{ profile2.phone }}</p>
+          <p><ion-icon name="location-outline"></ion-icon> {{ profile2.location }}</p>
+        </div>
+      </div>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Objective / Summary</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ profile2.summary }}</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Skills</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ul>
+            <li *ngFor="let skill of profile2.skills">{{ skill }}</li>
+          </ul>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Education</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div *ngFor="let edu of profile2.education" class="edu-item">
+            <h4>{{ edu.school }}</h4>
+            <p>{{ edu.degree }}</p>
+            <span>{{ edu.year }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Experience</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div *ngFor="let exp of profile2.experience" class="exp-item">
+            <h4>{{ exp.role }} - <span>{{ exp.company }}</span></h4>
+            <p class="duration">{{ exp.duration }}</p>
+            <p>{{ exp.details }}</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>

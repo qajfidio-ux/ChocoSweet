@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar color="dark-brown">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Contact us</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding contact-page">
+
+  <div class="contact-header">
+    <div class="contact-icon">
+      <ion-icon name="mail-outline"></ion-icon>
+    </div>
+    <h2>Got something to tell about us?</h2>
+    <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
+    <ion-list class="form-list">
+      
+      <div class="input-group">
+        <ion-item class="custom-input-item" lines="none">
+          <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-label position="floating" class="custom-label">Your Name</ion-label>
+          <ion-input
+            type="text"
+            name="name"
+            [(ngModel)]="contact.name"
+            required
+            class="custom-input"
+          ></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-group">
+        <ion-item class="custom-input-item" lines="none">
+          <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-label position="floating" class="custom-label">Email Address</ion-label>
+          <ion-input
+            type="email"
+            name="email"
+            [(ngModel)]="contact.email"
+            required
+            class="custom-input"
+          ></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-group">
+        <ion-item class="custom-input-item" lines="none">
+          <ion-icon name="chatbubble-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-label position="floating" class="custom-label">Your Message</ion-label>
+          <ion-textarea
+            name="message"
+            autoGrow="true"
+            rows="4"
+            [(ngModel)]="contact.message"
+            required
+            class="custom-textarea"
+          ></ion-textarea>
+        </ion-item>
+      </div>
+    </ion-list>
+
+    <div class="form-footer">
+      <ion-button
+        expand="block"
+        type="submit"
+        class="submit-btn"
+        [disabled]="!contactForm.form.valid"
+      >
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        Send Message
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

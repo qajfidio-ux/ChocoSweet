@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar color="dark-brown">
+    <ion-title class="ion-text-center">Register</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">Create an Account</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Profile Image Upload & Preview -->
+      <div class="ion-text-center">
+        <ion-avatar class="profile-avatar" (click)="triggerFileInput()">
+          <img
+            [src]="selectedImage || 'assets/images/default-avatar.png'"
+            alt="Profile picture"
+          />
+        </ion-avatar>
+        <input
+          id="fileUpload"
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          hidden
+        />
+        <ion-text color="medium">
+          <p>Tap avatar to upload photo</p>
+        </ion-text>
+      </div>
+
+      <!-- Name -->
+      <ion-item>
+        <ion-label position="floating">Full Name</ion-label>
+        <ion-input [(ngModel)]="name" type="text" required></ion-input>
+      </ion-item>
+
+      <!-- Email -->
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input [(ngModel)]="email" type="email" required></ion-input>
+      </ion-item>
+
+      <!-- Contact Number -->
+      <ion-item>
+        <ion-label position="floating">Contact Number</ion-label>
+        <ion-input [(ngModel)]="contactNumber" type="tel"></ion-input>
+      </ion-item>
+
+      <!-- Password -->
+      <ion-item>
+        <ion-label position="floating">Password</ion-label>
+        <ion-input [(ngModel)]="password" type="password" required></ion-input>
+      </ion-item>
+
+      <!-- Confirm Password -->
+      <ion-item>
+        <ion-label position="floating">Confirm Password</ion-label>
+        <ion-input [(ngModel)]="confirmPassword" type="password" required></ion-input>
+      </ion-item>
+
+      <!-- Register Button -->
+      <ion-button
+        expand="block"
+        color="dark-brown"
+        (click)="onRegister()"
+        [disabled]="loading"
+      >
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Register</span>
+      </ion-button>
+
+      <!-- Login Redirect -->
+      <div class="ion-text-center ion-margin-top">
+        <ion-text color="medium">Already have an account?</ion-text>
+        <ion-button fill="clear" color="dark-brown" (click)="goToLogin()">
+          Login
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

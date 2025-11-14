@@ -1,0 +1,49 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+// Ionic Variables and Theming. For more info, please see:
+// http://ionicframework.com/docs/theming/
+
+:root {
+  /** primary **/
+  --ion-color-primary: #4A2C2A;        // Dark Chocolate
+  --ion-color-primary-rgb: 74, 44, 42;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #412625;
+  --ion-color-primary-tint: #5C3D3B;
+
+  /** secondary **/
+  --ion-color-secondary: #8D6E63;      // Milk Chocolate
+  --ion-color-secondary-rgb: 141, 110, 99;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #7C6156;
+  --ion-color-secondary-tint: #997C72;
+
+  /** tertiary **/
+  --ion-color-tertiary: #EFEBE9;       // White Chocolate
+  --ion-color-tertiary-rgb: 239, 235, 233;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+  --ion-color-tertiary-shade: #D2CFCF;
+  --ion-color-tertiary-tint: #F0ECEA;
+
+  /** Use the 'primary' color for toolbars */
+  --ion-toolbar-background: var(--ion-color-primary);
+  --ion-toolbar-color: var(--ion-color-primary-contrast);
+
+  /* Add this after your existing color definitions */
+.ion-color-dark-brown {
+  --ion-color-base: #4A2C2A;
+  --ion-color-base-rgb: 74, 44, 42;
+  --ion-color-contrast: #ffffff;
+  --ion-color-contrast-rgb: 255, 255, 255;
+  --ion-color-shade: #3b2220;
+  --ion-color-tint: #5C3D3B;
+}
+
+}
+
+body {
+  --ion-background-color: #fdfcfb; // A warm, off-white background
+}

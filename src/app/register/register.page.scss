@@ -1,0 +1,98 @@
+/* 🟤 Same cream background as login */
+.register-page {
+  --background: #E5D3B3; /* light cream */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Center the card container */
+.register-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Register card styling */
+.register-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(75, 44, 44, 0.4);
+  background: #fffdfb;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Logo styling */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.app-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Typography */
+ion-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4b2c2c; /* chocolate brown */
+}
+
+/* Input fields */
+ion-item {
+  --padding-start: 0;
+  margin-bottom: 10px;
+}
+
+/* 🟤 Button styling */
+.register-btn {
+ margin-top: 20px;
+  font-weight: 600;
+  --border-radius: 30px;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.register-btn:hover {
+  transform: scale(1.03);
+  filter: brightness(1.1);
+}
+
+/* Login link */
+.login-link {
+  margin-top: 15px;
+
+  ion-button {
+    font-size: 0.95rem;
+    text-transform: none;
+    color: #4b2c2c;
+  }
+}
+
+/* Animation */
+.register-card {
+  animation: fadeInUp 0.7s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

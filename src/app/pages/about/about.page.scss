@@ -1,0 +1,148 @@
+// 定义主题颜色变量，方便全局维护
+:root {
+  --chokoret-dark: #4b2c2c;
+  --chokoret-medium: #8d6e63;
+  --chokoret-light: #a1887f;
+  --chokoret-cream: #f5f0e8;
+  --chokoret-accent: #ff6f00; // 橙色作为点缀
+}
+
+.about-page {
+  // 使用柔和的渐变背景，增加层次感
+  --background: linear-gradient(to bottom, var(--chokoret-cream), #ffffff);
+}
+
+// --- Hero Section 样式 ---
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 0;
+  animation: fadeIn 1s ease-out;
+
+  .hero-logo-container {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    padding: 10px;
+    background-color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .hero-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--chokoret-dark);
+    letter-spacing: -1px;
+  }
+
+  .hero-tagline {
+    margin-top: 8px;
+    color: var(--chokoret-medium);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+}
+
+// --- 内容容器 ---
+.content-container {
+  padding: 0 8px;
+}
+
+// --- 通用卡片样式 ---
+.about-card {
+  margin: 20px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  animation: slideUp 0.8s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  // 优化卡片头部样式
+  ion-card-header {
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background-color: rgba(75, 44, 44, 0.02);
+    display: flex;
+    align-items: center;
+
+    // 确保图标和标题垂直居中对齐
+    ion-icon {
+      font-size: 1.5rem;
+    }
+
+    ion-card-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--chokoret-dark);
+      margin: 0; // 移除默认margin
+    }
+  }
+
+  ion-card-content {
+    p {
+      color: #444;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+  }
+}
+
+// --- 列表项样式 ---
+ion-list {
+  margin: 0;
+  padding: 0;
+
+  ion-item {
+    --padding-start: 10px;
+    --min-height: 50px;
+    font-size: 1rem;
+    --background: transparent; // 移除item的默认背景
+
+    // 为子项（如GCash, PayPal）添加缩进
+    &.sub-item, &.contact-item {
+      --padding-start: 50px;
+      font-size: 0.95rem;
+      color: #555;
+      cursor: default; // 指示这不是可点击项
+    }
+    
+    // 为联系信息项添加特殊样式
+    &.contact-item {
+      --padding-start: 10px; // 重置缩进
+      --background: rgba(0,0,0,0.02);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    ion-icon {
+      margin-right: 15px;
+    }
+  }
+}
+
+// --- 入场动画 --
