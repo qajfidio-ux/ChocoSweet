@@ -1,0 +1,108 @@
+ion-content {
+  --background: #f7f9fc;
+}
+
+.resume-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.resume {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resume:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  margin-right: 20px;
+}
+
+.profile-avatar img {
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  object-fit: cover;
+}
+
+.profile-info h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.profile-info h3 {
+  font-size: 18px;
+  color: #777;
+  margin: 4px 0;
+}
+
+.profile-info p {
+  font-size: 14px;
+  color: #555;
+  margin: 2px 0;
+}
+
+ion-card {
+  margin-bottom: 20px;
+}
+
+ion-card-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.edu-item,
+.exp-item {
+  margin-bottom: 10px;
+}
+
+.edu-item h4,
+.exp-item h4 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.edu-item p,
+.exp-item p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.duration {
+  color: #666;
+  font-style: italic;
+}
+
+/* ✅ Responsive Layout for Small Screens */
+@media (max-width: 600px) {
+  .profile-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-avatar {
+    margin: 0 0 10px 0;
+  }
+}

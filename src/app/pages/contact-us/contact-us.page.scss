@@ -1,0 +1,209 @@
+// ==========================================================================
+// Contact Page Styles
+// ==========================================================================
+
+ion-content.contact-page {
+  // Using a more subtle gradient for a softer look
+  --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+// ==========================================================================
+// Header Section
+// ==========================================================================
+.contact-header {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.contact-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+}
+
+.contact-icon ion-icon {
+  font-size: 32px;
+  color: var(--ion-color-primary);
+  // Added a subtle transition for the icon color
+  transition: color 0.3s ease;
+}
+
+.contact-header h2 {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #333;
+  font-size: 24px;
+}
+
+.contact-header p {
+  margin: 0;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+// ==========================================================================
+// Form Section
+// ==========================================================================
+.contact-form {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.form-list {
+  background: transparent;
+  margin: 0;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  position: relative;
+  // Staggered animation for a smoother entrance
+  animation: fadeInUp 0.8s ease-out backwards;
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+}
+
+.custom-input-item {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --min-height: 60px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  // Added a subtle border for better definition
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.custom-input-item.item-has-focus {
+  box-shadow: 0 5px 15px rgba(var(--ion-color-primary-rgb), 0.2);
+  transform: translateY(-2px);
+  // Highlight border on focus
+  border-color: var(--ion-color-primary);
+}
+
+.input-icon {
+  color: var(--ion-color-medium);
+  margin-right: 10px;
+  font-size: 20px;
+  // Smooth color transition for validation states
+  transition: color 0.3s ease;
+}
+
+// Removed !important by increasing specificity
+.custom-input-item ion-label.custom-label {
+  font-weight: 600;
+  color: #555;
+  transform: translateY(5px) scale(0.9);
+}
+
+.custom-input, .custom-textarea {
+  --padding-start: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+.custom-textarea {
+  --padding-top: 10px;
+}
+
+// ==========================================================================
+// Form Validation States
+// ==========================================================================
+// Make invalid state more prominent
+ion-item.ng-invalid.ng-touched {
+  border-color: var(--ion-color-danger);
+  .input-icon {
+    color: var(--ion-color-danger);
+  }
+}
+
+ion-item.ng-valid.ng-touched {
+  border-color: var(--ion-color-success);
+  .input-icon {
+    color: var(--ion-color-success);
+  }
+}
+
+// ==========================================================================
+// Submit Button
+// ==========================================================================
+.form-footer {
+  margin-top: 30px;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.submit-btn {
+  --background: var(--ion-color-primary);
+  --border-radius: 30px;
+  --box-shadow: 0 4px 15px rgba(var(--ion-color-primary-rgb), 0.4);
+  height: 56px;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: none;
+  transition: all 0.3s ease;
+}
+
+// Enhanced hover state with fallback for older browsers
+.submit-btn:hover:not(.button-disabled) {
+  // Fallback for browsers that don't support color-mix()
+  --background: #3880ff; /* A slightly darker blue */
+  // Modern browsers will use this
+  --background: color-mix(in srgb, var(--ion-color-primary) 90%, black);
+  transform: translateY(-2px);
+  --box-shadow: 0 6px 20px rgba(var(--ion-color-primary-rgb), 0.5);
+}
+
+// Added active state for mobile feedback
+.submit-btn:active:not(.button-disabled) {
+  transform: translateY(0);
+  --box-shadow: 0 2px 8px rgba(var(--ion-color-primary-rgb), 0.4);
+}
+
+.submit-btn.button-disabled {
+  opacity: 0.6;
+  --box-shadow: none;
+}
+
+// ==========================================================================
+// Animations
+// ==========================================================================
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

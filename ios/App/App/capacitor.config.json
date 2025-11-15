@@ -1,0 +1,12 @@
+{
+	"appId": "io.ionic.starter",
+	"appName": "chokoret",
+	"webDir": "www",
+	"packageClassList": [
+		"AppPlugin",
+		"HapticsPlugin",
+		"KeyboardPlugin",
+		"SplashScreenPlugin",
+		"StatusBarPlugin"
+	]
+}

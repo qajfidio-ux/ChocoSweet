@@ -1,0 +1,17 @@
+.bottom-bar {
+  height: 65px;
+  border-radius: 20px 20px 0 0;
+  margin: 0;
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -2px 8px rgba(0,0,0,.1);
+
+  ion-tab-button {
+    --color-selected: #c47a39;
+    font-weight: 600;
+
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+}
